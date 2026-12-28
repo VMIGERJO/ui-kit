@@ -1,0 +1,12 @@
+import { execFileSync } from "node:child_process";
+import { copyFileSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+
+/** Later files win over earlier ones. */
+const styles = ["tokens", "base", "frame", "blocks", "timeline", "parts"];
+
+rmSync("dist", { recursive: true, force: true });
+execFileSync("node_modules/.bin/tsc", ["-p", "tsconfig.build.json"], { stdio: "inherit" });
+const read = (name: string): string => readFileSync(`src/css/${name}.css`, "utf8");
+writeFileSync("dist/style.css", styles.map(read).join("\n"));
+for (const file of ["theme.js", "icon.svg"]) copyFileSync(`src/static/${file}`, `dist/${file}`);
+copyFileSync("src/css/tokens.css", "dist/tokens.css");

@@ -1,0 +1,4 @@
+{
+  "printWidth": 96,
+  "ignorePatterns": ["dist/**", "example-dist/**", "bun.lock"]
+}

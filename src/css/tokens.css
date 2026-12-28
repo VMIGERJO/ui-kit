@@ -1,0 +1,49 @@
+/*
+ * Design values, each defined once. light-dark() follows the system, or the choice of the visitor
+ * in data-theme on the root element. An element with its own color-scheme gets those colours too.
+ */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#e3e8e6, #0b0f10);
+  --panel: light-dark(#ffffff, #141a1c);
+  --text: light-dark(#0c1214, #e6ecea);
+  --muted: light-dark(#3d4a4e, #b4c0be);
+  --line: light-dark(#b9c4c1, #4a565b);
+  --data: light-dark(#084f78, #7fc0e8);
+  --second: light-dark(#7a3a00, #f0b040);
+  --accent: light-dark(#ffb92e, #f2b033);
+  --banner: light-dark(#063f61, #b5ddf5);
+  --on-banner: light-dark(#ffffff, #000f12);
+  --on-accent: #000f12;
+  --inset: light-dark(#eef2f0, #1d2528);
+  --radius: 2px;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+  /* Text sizes */
+  --size-tiny: 0.75rem;
+  --size-caption: 0.8rem;
+  --size-small: 0.85rem;
+  --size-compact: 0.9rem;
+  --size-label: 0.95rem;
+  --size-strong: 1.1rem;
+  --size-heading: 1.15rem;
+  --size-lead: 1.35rem;
+  --size-title: clamp(1.6rem, 1.2rem + 1.8vw, 2.35rem);
+
+  /* Spacing: the number counts quarters of a rem. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

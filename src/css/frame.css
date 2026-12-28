@@ -1,0 +1,121 @@
+/* Frame */
+.skip {
+  position: absolute;
+  left: -999rem;
+}
+.skip:focus {
+  border-radius: var(--radius);
+  left: 1rem;
+  top: 1rem;
+  z-index: 2;
+  padding: var(--space-2) var(--space-4);
+  background: var(--panel);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-6);
+  padding: 0.6rem var(--space-6);
+  background: var(--panel);
+}
+.top .name {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.top nav {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+.top nav a {
+  padding: 0.6rem var(--space-3);
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.top nav a:hover {
+  border-color: var(--line);
+}
+.top nav a[aria-current] {
+  border-color: var(--data);
+}
+/* The knob slides under the icon of the current mode. */
+.top .theme {
+  position: relative;
+  flex: none;
+  gap: 0;
+  width: 4.5rem;
+  min-height: 2.5rem;
+  padding: var(--space-1);
+  border-radius: var(--radius);
+  background: var(--line);
+  color: var(--text);
+}
+.top .theme:hover:not(:disabled) {
+  background: var(--line);
+}
+.theme::before {
+  content: "";
+  position: absolute;
+  inset: 0.25rem auto 0.25rem 0.25rem;
+  width: 2rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  transition: translate 0.2s;
+}
+.theme[aria-checked="true"]::before {
+  translate: 2rem;
+}
+.theme svg {
+  position: relative;
+  width: 2rem;
+  height: 1.15rem;
+}
+.theme path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme::before {
+    transition: none;
+  }
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-8);
+  justify-content: space-between;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6) var(--space-8);
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  .top .theme {
+    margin-left: auto;
+  }
+  .top nav {
+    order: 1;
+    width: 100%;
+    margin: 0 0 0 -0.75rem;
+  }
+  main,
+  .top,
+  footer {
+    padding-inline: var(--space-4);
+  }
+}
+@media print {
+  .top,
+  footer {
+    display: none;
+  }
+}

@@ -1,0 +1,119 @@
+/* What is built, drawn as the path the data takes: one block for each part. */
+.meters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) 2.5rem;
+  justify-content: flex-start;
+}
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: var(--size-compact);
+}
+.squares {
+  display: flex;
+  gap: var(--space-1);
+}
+.squares i {
+  width: 1.5rem;
+  height: 0.75rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+.squares .full {
+  border: 0;
+  background: var(--data);
+}
+.stages,
+.stages ul {
+  list-style: none;
+  padding: 0;
+}
+.stages {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+.stages h3 {
+  position: relative;
+  padding-bottom: 0.6rem;
+  font-size: 1rem;
+}
+/* The arrow to the next stage stands in the gap between them. */
+.stages > li:not(:last-child) h3::after {
+  content: "→";
+  position: absolute;
+  right: -1.35rem;
+  color: var(--muted);
+}
+.stages ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.part-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 0.9rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-size: var(--size-small);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.part-block strong {
+  font-size: var(--size-label);
+}
+.part-block .status {
+  font-size: var(--size-tiny);
+}
+.part-block .status::before {
+  content: "○ ";
+}
+.planned {
+  border: 2px dashed var(--line);
+  color: var(--muted);
+}
+.building {
+  border-color: var(--data);
+  background: var(--inset);
+}
+.building .status::before {
+  content: "◐ ";
+}
+.simulated {
+  background: var(--data);
+  color: var(--panel);
+}
+.simulated .status::before {
+  content: "✓ ";
+}
+.proven {
+  border-color: var(--accent);
+  background: var(--banner);
+  color: var(--on-banner);
+}
+.proven .status::before {
+  content: "✓✓ ";
+}
+
+@media (max-width: 60rem) {
+  .stages {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: var(--space-5);
+  }
+  .stages > li:not(:last-child) h3::after {
+    content: "↓";
+    position: static;
+    margin-left: var(--space-2);
+  }
+  .stages ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+}

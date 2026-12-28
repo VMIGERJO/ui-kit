@@ -1,0 +1,109 @@
+/* Resume: every entry is a row with its bar on one shared time axis. */
+.timeline {
+  --label: 21rem;
+  display: flex;
+  flex-direction: column;
+}
+.timeline h2 {
+  padding: var(--space-1) 0 var(--space-2);
+}
+.timeline ol {
+  list-style: none;
+  padding: 0 0 var(--space-4);
+}
+.timeline li,
+.axis {
+  display: grid;
+  grid-template-columns: var(--label) 1fr;
+}
+.entry {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) var(--space-4) var(--space-2) 0;
+  font-size: var(--size-compact);
+  line-height: 1.5;
+}
+.entry strong {
+  font-size: 1rem;
+}
+.track {
+  position: relative;
+  /* One line for each year. */
+  background: repeating-linear-gradient(
+    to right,
+    var(--line) 0 1px,
+    transparent 1px calc(100% / var(--years))
+  );
+}
+.track::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--now);
+  border-left: 2px dashed var(--second);
+}
+.bar {
+  border-radius: var(--radius);
+  position: absolute;
+  top: 50%;
+  left: var(--from);
+  width: calc(var(--to) - var(--from));
+  height: 1.25rem;
+  translate: 0 -50%;
+  background: var(--data);
+}
+.bar.study {
+  background: var(--panel);
+  border: 3px solid var(--data);
+}
+.axis {
+  grid-template-columns: var(--label) repeat(var(--years), minmax(0, 1fr));
+  padding-bottom: var(--space-1);
+  font-size: var(--size-caption);
+  color: var(--muted);
+}
+.axis span:first-child {
+  grid-column: 2;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4);
+}
+.facts > div {
+  padding: 0.9rem var(--space-5);
+  background: var(--panel);
+  border-radius: var(--radius);
+}
+.facts dt,
+.facts span {
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+.facts dd {
+  display: flex;
+  flex-direction: column;
+}
+.facts strong {
+  font-size: var(--size-strong);
+}
+
+@media (max-width: 60rem) {
+  .timeline li {
+    grid-template-columns: 1fr;
+    padding-bottom: var(--space-2);
+  }
+  .track {
+    height: 1.75rem;
+  }
+  .axis {
+    grid-template-columns: repeat(var(--years), minmax(0, 1fr));
+  }
+  .axis span:first-child {
+    grid-column: 1;
+  }
+}
+@media (max-width: 40rem) {
+  .axis span:nth-child(even) {
+    visibility: hidden;
+  }
+}
