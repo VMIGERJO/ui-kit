@@ -9,7 +9,7 @@ The styling and Preact components that my website and project demos share.
 Install a release by the address of its package file. The repository is public, so this needs no access token:
 
 ```json
-"@vmigerjo/ui-kit": "https://github.com/VMIGERJO/ui-kit/releases/download/v0.1.0/vmigerjo-ui-kit-0.1.0.tgz"
+"@vmigerjo/ui-kit": "https://github.com/VMIGERJO/ui-kit/releases/download/v0.1.1/vmigerjo-ui-kit-0.1.1.tgz"
 ```
 
 - **Components:** import them from `@vmigerjo/ui-kit`, and `@vmigerjo/ui-kit/style.css` once.
