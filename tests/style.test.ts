@@ -50,6 +50,8 @@ test.each([
   ["data", "ground"],
   ["data", "panel"],
   ["panel", "text"],
+  ["danger", "panel"],
+  ["danger", "ground"],
   ["on-banner", "banner"],
   ["on-accent", "accent"],
 ])("%s is readable on %s in light and dark", (front, back) => {

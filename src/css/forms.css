@@ -1,0 +1,105 @@
+/* Fields and choices */
+input:not([type="radio"], [type="checkbox"], [type="range"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+textarea {
+  padding-block: var(--space-2);
+}
+/* Safari counts a long option as content that sticks out, although it cuts it off. */
+select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* With its native look, iPhones make a date field wider than its place. The picker still opens. */
+input[type="date"] {
+  appearance: none;
+}
+input::-webkit-date-and-time-value {
+  text-align: left;
+}
+input:is([type="radio"], [type="checkbox"]) {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--data);
+}
+progress {
+  accent-color: var(--data);
+}
+/* A label with its field below it. */
+.field {
+  display: grid;
+  /* Not as wide as the longest option or word in it. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+.field > * {
+  color: var(--text);
+}
+/* Radio buttons as a row of labels. The button itself stays there for the keyboard. */
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice legend {
+  padding: 0 0 var(--space-1);
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+.choice label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  background: var(--inset);
+  font-size: var(--size-label);
+  cursor: pointer;
+}
+.choice label:hover {
+  background: var(--line);
+}
+.choice label:has(:checked) {
+  background: var(--data);
+  color: var(--panel);
+}
+.choice label:has(:focus-visible) {
+  outline: 3px solid var(--second);
+  outline-offset: 2px;
+}
+.choice input:is([type="radio"], [type="checkbox"]) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  /* Below 16 px iPhones zoom in on the field. */
+  input:not([type="radio"], [type="checkbox"], [type="range"]),
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+  }
+}

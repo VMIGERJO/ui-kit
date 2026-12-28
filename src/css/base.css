@@ -98,6 +98,24 @@ button[aria-pressed="true"] {
 button.quiet:hover:not(:disabled) {
   background: var(--line);
 }
+/* For what is seldom needed: no fill until the pointer is on it. */
+button.plain {
+  padding: 0 var(--space-2);
+  background: none;
+  color: var(--muted);
+  font-weight: 400;
+}
+button.plain:hover:not(:disabled) {
+  background: var(--inset);
+  color: var(--text);
+}
+button.danger {
+  background: var(--danger);
+  color: var(--panel);
+}
+button.danger:hover:not(:disabled) {
+  background: var(--text);
+}
 button.link {
   min-height: 0;
   padding: 0;
@@ -106,6 +124,10 @@ button.link {
   font-weight: 400;
   font-size: inherit;
   text-decoration: underline;
+}
+button.link:hover:not(:disabled) {
+  background: none;
+  color: var(--text);
 }
 [hidden] {
   display: none !important;

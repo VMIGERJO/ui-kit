@@ -12,7 +12,9 @@ import {
 } from "../src/index.ts";
 
 const colours =
-  "ground panel inset text muted line data second accent on-accent banner on-banner".split(" ");
+  "ground panel inset text muted line data second accent on-accent banner on-banner danger".split(
+    " ",
+  );
 const sizes = "tiny caption small compact label strong heading lead title".split(" ");
 
 const stages: Stage[] = [
@@ -60,7 +62,8 @@ export interface Sample {
   name: string;
   /** How to use it: a component, or classes for a page with only the stylesheet. */
   use: string;
-  show: () => ComponentChildren;
+  /** The mode keeps radio buttons of the two copies apart. */
+  show: (mode: "light" | "dark") => ComponentChildren;
 }
 
 const values: Sample[] = [
@@ -111,7 +114,7 @@ const components: Sample[] = [
   { name: "Title", use: "<Title>", show: () => <Title title="A page">What it is about</Title> },
   {
     name: "Buttons",
-    use: 'button, .button, button class="quiet" or "link"',
+    use: 'button, .button, button class="quiet", "plain", "danger" or "link"',
     show: () => (
       <div className="panel row">
         <button type="button">Button</button>
@@ -120,6 +123,12 @@ const components: Sample[] = [
         </a>
         <button type="button" className="quiet">
           Quiet
+        </button>
+        <button type="button" className="plain">
+          Plain
+        </button>
+        <button type="button" className="danger">
+          Danger
         </button>
         <button type="button" aria-pressed="true">
           Pressed
@@ -130,6 +139,49 @@ const components: Sample[] = [
         <button type="button" className="link">
           Looks like a link
         </button>
+      </div>
+    ),
+  },
+  {
+    name: "Fields",
+    use: 'label class="field", input and select',
+    show: () => (
+      <div className="panel sample-fields">
+        <label className="field">
+          Name
+          <input defaultValue="Basil" />
+        </label>
+        <label className="field">
+          Kind
+          <select>
+            <option>Herb</option>
+            <option>Flower</option>
+          </select>
+        </label>
+        <label className="field">
+          Planted on
+          <input type="date" defaultValue="2026-04-01" />
+        </label>
+        <label>
+          <input type="checkbox" defaultChecked /> Needs shade
+        </label>
+      </div>
+    ),
+  },
+  {
+    name: "One choice out of a few",
+    use: 'fieldset class="choice"',
+    show: (mode) => (
+      <div className="panel">
+        <fieldset className="choice">
+          <legend>Water</legend>
+          {["Daily", "Weekly", "Monthly"].map((label, i) => (
+            <label key={label}>
+              <input type="radio" name={`water-${mode}`} defaultChecked={i === 0} />
+              {label}
+            </label>
+          ))}
+        </fieldset>
       </div>
     ),
   },

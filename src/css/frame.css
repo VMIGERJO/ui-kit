@@ -42,7 +42,7 @@
   border-color: var(--data);
 }
 /* The knob slides under the icon of the current mode. */
-.top .theme {
+button.theme {
   position: relative;
   flex: none;
   gap: 0;
@@ -53,7 +53,7 @@
   background: var(--line);
   color: var(--text);
 }
-.top .theme:hover:not(:disabled) {
+button.theme:hover:not(:disabled) {
   background: var(--line);
 }
 .theme::before {

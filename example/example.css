@@ -42,3 +42,8 @@
   flex-direction: column;
   gap: var(--space-5);
 }
+.sample-fields {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 24rem;
+}

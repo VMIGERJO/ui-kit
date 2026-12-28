@@ -16,8 +16,8 @@ render(
         <p className="muted small">
           <code>{use}</code>
         </p>
-        <div className="sample light">{show()}</div>
-        <div className="sample dark">{show()}</div>
+        <div className="sample light">{show("light")}</div>
+        <div className="sample dark">{show("dark")}</div>
       </section>
     ))}
   </Frame>,

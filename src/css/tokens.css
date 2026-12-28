@@ -15,6 +15,7 @@
   --banner: light-dark(#063f61, #b5ddf5);
   --on-banner: light-dark(#ffffff, #000f12);
   --on-accent: #000f12;
+  --danger: light-dark(#a3231b, #ff9d94);
   --inset: light-dark(#eef2f0, #1d2528);
   --radius: 2px;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
