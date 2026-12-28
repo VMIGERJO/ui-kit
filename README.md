@@ -12,6 +12,12 @@ Install a release by the address of its package file. The repository is public, 
 "@vmigerjo/ui-kit": "https://github.com/VMIGERJO/ui-kit/releases/download/v0.1.1/vmigerjo-ui-kit-0.1.1.tgz"
 ```
 
+To move to a newer release, run `bun remove @vmigerjo/ui-kit` before `bun add` with the new address. Bun 1.3.8 otherwise reports a dependency loop and keeps the old version.
+
 - **Components:** import them from `@vmigerjo/ui-kit`, and `@vmigerjo/ui-kit/style.css` once.
 - **Light and dark:** add `uiKit()` from `@vmigerjo/ui-kit/vite` to the Vite plugins, and `<script src="/theme.js"></script>` to the head. Pages that are plain HTML in the browser also call `startThemeSwitches()` from `@vmigerjo/ui-kit/switch`.
 - **Only the CSS:** use `style.css`, or `tokens.css` for just the design values.
+
+## Releasing
+
+Raise the version in `package.json`, run `bun run check` and `bun pm pack`, then make a GitHub release with the `.tgz` file and `dist/style.css`. Never replace the file of an existing release: `bun.lock` keeps no checksum for it, so projects would get different code under the same version.
