@@ -6,7 +6,7 @@ The styling and Preact components that my website and project demos share.
 
 ## Using it
 
-Each release is meant to carry a package file, installed by its address. No access token is needed:
+Install a release by the address of its package file. The repository is public, so this needs no access token:
 
 ```json
 "@vmigerjo/ui-kit": "https://github.com/VMIGERJO/ui-kit/releases/download/v0.1.0/vmigerjo-ui-kit-0.1.0.tgz"
