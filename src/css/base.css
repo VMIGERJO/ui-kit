@@ -86,6 +86,11 @@ button,
 button:hover:not(:disabled) {
   background: var(--data);
 }
+/* Without this a link that looks like a button takes the hover colour of a text link. */
+a.button:hover {
+  background: var(--data);
+  color: var(--panel);
+}
 button:disabled {
   opacity: 0.45;
   cursor: default;
@@ -95,7 +100,8 @@ button[aria-pressed="true"] {
   background: var(--inset);
   color: var(--text);
 }
-button.quiet:hover:not(:disabled) {
+button.quiet:hover:not(:disabled),
+button[aria-pressed="true"]:hover:not(:disabled) {
   background: var(--line);
 }
 /* For what is seldom needed: no fill until the pointer is on it. */

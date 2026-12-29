@@ -1,6 +1,6 @@
 {
   "name": "@vmigerjo/ui-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Styling and Preact components shared by my website and project demos",
   "license": "MIT",
   "repository": {

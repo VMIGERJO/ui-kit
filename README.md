@@ -9,7 +9,7 @@ The styling and Preact components that my website and project demos share.
 Install a release by the address of its package file. The repository is public, so this needs no access token:
 
 ```json
-"@vmigerjo/ui-kit": "https://github.com/VMIGERJO/ui-kit/releases/download/v0.2.0/vmigerjo-ui-kit-0.2.0.tgz"
+"@vmigerjo/ui-kit": "https://github.com/VMIGERJO/ui-kit/releases/download/v0.2.1/vmigerjo-ui-kit-0.2.1.tgz"
 ```
 
 To move to a newer release, run `bun remove @vmigerjo/ui-kit` before `bun add` with the new address. Bun 1.3.8 otherwise reports a dependency loop and keeps the old version.
