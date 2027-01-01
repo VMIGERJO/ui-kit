@@ -1,6 +1,6 @@
 {
   "name": "@vmigerjo/ui-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Styling and Preact components shared by my website and project demos",
   "license": "MIT",
   "repository": {
@@ -28,6 +28,16 @@
       "types": "./dist/vite.d.ts",
       "default": "./dist/vite.js"
     },
+    "./demo": {
+      "types": "./dist/demo.d.ts",
+      "default": "./dist/demo.js"
+    },
+    "./app": {
+      "types": "./dist/app.d.ts",
+      "default": "./dist/app.js"
+    },
+    "./demo.css": "./dist/demo.css",
+    "./app.css": "./dist/app.css",
     "./style.css": "./dist/style.css",
     "./tokens.css": "./dist/tokens.css",
     "./theme.js": "./dist/theme.js",

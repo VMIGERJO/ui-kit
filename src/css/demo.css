@@ -1,0 +1,324 @@
+/*
+ * The layout of a project demo: the system drawing stays in view and is the menu, and what it
+ * opens stands below it. A demo imports this after style.css.
+ */
+
+/* The drawing that stays in view. */
+.top-of-stage {
+  margin-bottom: -1rem;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: 0 0.5rem 0.75rem -0.5rem var(--shade);
+}
+.strip {
+  padding: var(--space-2) var(--space-4);
+}
+.strip svg {
+  max-height: clamp(14rem, 41vh, 24rem);
+}
+.strip .phone {
+  display: none;
+}
+.strip text:not(.small, .reading) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 3.5rem;
+  padding: 0.35rem var(--space-6);
+  background: var(--banner);
+  color: var(--on-banner);
+  font-size: var(--size-compact);
+  line-height: 1.45;
+}
+.status strong {
+  margin-right: 0.35rem;
+  font-size: 1rem;
+}
+.status.attention {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.status button {
+  flex: none;
+  min-height: 2.5rem;
+  background: var(--on-accent);
+  color: var(--on-dark);
+}
+/* The same text, for where the strip has no room for it. */
+.status-text {
+  display: none;
+}
+
+/* What is below the drawing. */
+.opened {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.opened > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.path button {
+  background: var(--panel);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+/* A few words with a button next to them. */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
+}
+.about > div {
+  flex: 1 1 20rem;
+  max-width: 46rem;
+}
+.about h2 {
+  margin-bottom: 0.3rem;
+}
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-4);
+  font-variant-numeric: tabular-nums;
+}
+.results dt {
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+.results dd {
+  font-size: var(--size-number);
+}
+/* A demo gives each item a mark of its own with ::before. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  padding: 0;
+  list-style: none;
+  font-size: var(--size-compact);
+  font-variant-numeric: tabular-nums;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.legend li::before {
+  content: "";
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: var(--radius);
+}
+/* What is real and what is simulated. */
+.parts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.parts ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.parts .kind {
+  margin-top: auto;
+  font-weight: 700;
+}
+.real {
+  background: var(--data);
+  color: var(--panel);
+}
+.stand-in {
+  border-color: var(--data);
+  background: var(--inset);
+}
+
+/* Buttons for what a visitor can try. */
+.try {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-3) var(--space-4);
+}
+.try-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.try-head .row {
+  gap: 0;
+}
+.try ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.try li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  line-height: 1.45;
+}
+.try .is-on {
+  background: var(--data);
+  color: var(--panel);
+}
+/* The name of the button, for where the button itself is somewhere else. */
+.try b {
+  display: none;
+}
+
+/* The things to try stay beside the chart or map, or at the bottom of the screen on a phone. */
+.beside {
+  display: grid;
+  gap: var(--space-4);
+  /* What the drawing leaves of the window. The demo measures the drawing. */
+  --room: calc(100vh - var(--stage, 25rem) - 2rem);
+}
+.beside > * {
+  min-width: 0;
+}
+/* Below the buttons to the other parts. */
+.path + .beside {
+  --room: calc(100vh - var(--stage, 25rem) - 5.75rem);
+}
+@media (min-width: 48.01rem) {
+  .beside {
+    grid-template-columns: minmax(19rem, 5fr) 8fr;
+  }
+  .beside .try ul {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .beside .try li {
+    grid-template-columns: 10.5rem 1fr;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .beside .try button {
+    padding-inline: var(--space-2);
+  }
+}
+@media (min-width: 48.01rem) and (max-width: 66rem) {
+  .beside {
+    grid-template-columns: 15rem 1fr;
+  }
+  .beside .try li {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+  .beside .try-head {
+    flex-wrap: wrap;
+  }
+}
+/* No room for the hints as well. The status line still says what happens. */
+@media (min-width: 48.01rem) and (max-width: 66rem) and (max-height: 58rem) {
+  .beside .try li span {
+    display: none;
+  }
+}
+
+/* A phone has its own drawing, in two rows. */
+@media (max-width: 48rem) {
+  .strip {
+    padding: var(--space-1) 0;
+  }
+  .strip .wide {
+    display: none;
+  }
+  .strip .phone {
+    display: block;
+  }
+  .strip svg {
+    max-width: 34rem;
+    max-height: 46vh;
+    margin-inline: auto;
+  }
+  .stage {
+    margin-inline: -1rem;
+  }
+  .status {
+    min-height: 2.75rem;
+    padding-inline: var(--space-4);
+  }
+  .status span {
+    display: none;
+  }
+  .status-text {
+    display: block;
+  }
+  .path button {
+    flex: 1 1 auto;
+    padding-inline: var(--space-3);
+  }
+  /* The buttons leave the list and form a bar. The hints stay behind, with their names. */
+  .try::after {
+    content: "";
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    height: 3.75rem;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -0.5rem 0.75rem -0.5rem var(--shade);
+  }
+  .try li button {
+    position: fixed;
+    z-index: 3;
+    bottom: 0.375rem;
+    left: calc(0.375rem + var(--place) * (100% - 0.375rem) / var(--count));
+    width: calc((100% - 0.375rem) / var(--count) - 0.375rem);
+    height: 3rem;
+    padding: 0.125rem;
+    font-size: clamp(0.65rem, 3.3vw, 0.9rem);
+    line-height: 1.2;
+  }
+  .try b {
+    display: inline;
+    color: var(--text);
+  }
+  .beside {
+    scroll-margin-top: calc(var(--stage, 20rem) + 0.5rem);
+  }
+  body:has(.try) {
+    padding-bottom: 3.75rem;
+  }
+}
+/* Too low to give half of it to the drawing. */
+@media (max-height: 34rem) {
+  .stage {
+    position: static;
+  }
+  .beside {
+    --room: calc(100vh - 2rem);
+  }
+}

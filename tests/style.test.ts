@@ -2,10 +2,21 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { colour, contrast, tokens } from "./colour.ts";
 
-const all = readFileSync("dist/style.css", "utf8");
+const all = ["style", "demo", "app"]
+  .map((name) => readFileSync(`dist/${name}.css`, "utf8"))
+  .join("\n");
 
-/** Set on an element by the timeline, not in the stylesheet. */
-const setByComponents = new Set(["--years", "--now", "--from", "--to", "--bar"]);
+/** Set on an element by a component or a demo, not in the stylesheet. */
+const setByComponents = new Set([
+  "--years",
+  "--now",
+  "--from",
+  "--to",
+  "--bar",
+  "--count",
+  "--place",
+  "--stage",
+]);
 
 test("every value used in the stylesheet exists", () => {
   const defined = new Set([...all.matchAll(/^\s*(--[\w-]+):/gm)].map((m) => m[1]));
@@ -29,6 +40,9 @@ test.each([
   ["data", "panel"],
   ["panel", "text"],
   ["panel", "data"],
+  ["panel", "blue"],
+  ["panel", "orange"],
+  ["on-dark", "on-accent"],
   ["text", "line"],
   ["danger", "panel"],
   ["danger", "ground"],

@@ -15,9 +15,15 @@
   --banner: light-dark(#063f61, #b5ddf5);
   --on-banner: light-dark(#ffffff, #000f12);
   --on-accent: #000f12;
+  /* On a button that is dark in both modes. */
+  --on-dark: #ffffff;
+  --shade: rgb(0 0 0 / 0.35);
   --danger: light-dark(#a3231b, #ff9d94);
-  /* Bars of a timeline and the edge of cards and tags. A site can give it a colour of its own. */
-  --mark: var(--data);
+  /* For surfaces, such as a button or a bar. Text and thin lines need --data and --second. */
+  --blue: light-dark(#0f6ba3, #4a9fdb);
+  --orange: light-dark(#b85c00, #d18b1c);
+  /* Bars of a timeline and the edge of cards and tags. */
+  --mark: var(--blue);
   --inset: light-dark(#eef2f0, #1d2528);
   --radius: 2px;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
@@ -31,6 +37,7 @@
   --size-strong: 1.1rem;
   --size-heading: 1.15rem;
   --size-lead: 1.35rem;
+  --size-number: 1.5rem;
   --size-title: clamp(1.6rem, 1.2rem + 1.8vw, 2.35rem);
 
   /* Spacing: the number counts quarters of a rem. */

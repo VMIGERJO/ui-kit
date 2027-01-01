@@ -1,6 +1,8 @@
 import { render } from "preact";
 import { Frame, Title } from "../src/index.ts";
 import "../dist/style.css";
+import "../dist/demo.css";
+import "../dist/app.css";
 import "./example.css";
 import { samples } from "./samples.tsx";
 

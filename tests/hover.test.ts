@@ -22,6 +22,8 @@ function contrastOf(html: string, mode: 0 | 1, hovered: boolean): number {
 
 test.each([
   '<a class="button" href="/">Go</a>',
+  '<a class="button blue" href="/">Go</a>',
+  '<button class="blue">Go</button>',
   '<div class="banner"><a class="button" href="/">Go</a></div>',
   "<button>Go</button>",
   '<button class="quiet">Go</button>',

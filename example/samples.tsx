@@ -1,4 +1,6 @@
 import type { ComponentChildren } from "preact";
+import { ConfirmButton, IconButton } from "../src/app.tsx";
+import { PartList, PartPath, StatusLine } from "../src/demo.tsx";
 import {
   Banner,
   Card,
@@ -17,7 +19,7 @@ import {
 } from "../src/index.ts";
 
 const colours =
-  "ground panel inset text muted line data second accent on-accent banner on-banner danger mark".split(
+  "ground panel inset text muted line data second accent on-accent banner on-banner danger blue orange".split(
     " ",
   );
 const sizes = "tiny caption small compact label strong heading lead title".split(" ");
@@ -137,13 +139,16 @@ const components: Sample[] = [
   { name: "Title", use: "<Title>", show: () => <Title title="A page">What it is about</Title> },
   {
     name: "Buttons",
-    use: 'button, .button, button class="quiet", "plain", "danger" or "link"',
+    use: 'button, .button, button class="blue", "quiet", "plain", "danger" or "link"',
     show: () => (
       <div className="panel row">
         <button type="button">Button</button>
         <a className="button" href="#main">
           Link as a button
         </a>
+        <button type="button" className="blue">
+          Blue
+        </button>
         <button type="button" className="quiet">
           Quiet
         </button>
@@ -387,4 +392,77 @@ const components: Sample[] = [
   },
 ];
 
-export const samples: Sample[] = [...values, ...components];
+const forDemos: Sample[] = [
+  {
+    name: "Demo: status line and parts",
+    use: "<StatusLine>, <PartPath> and <PartList> from /demo, with demo.css",
+    show: () => (
+      <>
+        <StatusLine title="All plants are fine" text="The last check was an hour ago." />
+        <StatusLine title="The tank is empty" text="Fill it before tonight." attention>
+          <button type="button">I filled it</button>
+        </StatusLine>
+        <PartPath overview={() => {}} next={{ name: "Valve", open: () => {} }} />
+        <PartList
+          parts={[
+            { name: "Schedule", text: "Picks a time to water", kind: "real" },
+            { name: "Soil probe", text: "Dries out slowly", kind: "stand-in" },
+            { name: "Valve", text: "Opens and closes the tap", kind: "planned" },
+          ]}
+        />
+      </>
+    ),
+  },
+];
+
+const forApps: Sample[] = [
+  {
+    name: "App: list with buttons",
+    use: '<IconButton> and <ConfirmButton> from /app, and table class="list", with app.css',
+    show: () => (
+      <section className="panel">
+        <table className="list">
+          <tbody>
+            {["Basil", "Mint"].map((plant) => (
+              <tr key={plant}>
+                <td>
+                  {plant}
+                  <small>Kitchen window</small>
+                </td>
+                <td className="align-right">
+                  <IconButton icon="edit" label="Edit" subject={plant} />{" "}
+                  <ConfirmButton label="Remove" subject={plant} onConfirm={() => {}} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    ),
+  },
+  {
+    name: "App: steps with a code",
+    use: 'ol class="steps", span class="shown-code", form class="inline"',
+    show: () => (
+      <section className="panel">
+        <ol className="steps">
+          <li>
+            Open the app on your phone.
+            <span className="shown-code">ABCD 2345</span>
+          </li>
+          <li>
+            <form className="inline">
+              <label className="field">
+                Code on your phone
+                <input className="code" defaultValue="EFGH6789" />
+              </label>
+              <button type="button">Connect</button>
+            </form>
+          </li>
+        </ol>
+      </section>
+    ),
+  },
+];
+
+export const samples: Sample[] = [...values, ...components, ...forDemos, ...forApps];

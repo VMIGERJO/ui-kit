@@ -91,6 +91,14 @@ a.button:hover {
   background: var(--data);
   color: var(--panel);
 }
+/* For the action that a page is about. */
+:is(button, .button).blue {
+  background: var(--blue);
+  color: var(--panel);
+}
+:is(button, .button).blue:hover:not(:disabled) {
+  background: var(--text);
+}
 button:disabled {
   opacity: 0.45;
   cursor: default;
