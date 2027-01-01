@@ -1,0 +1,80 @@
+/* Cards with a picture and buttons, next to each other where there is room. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-4);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  border-top: 4px solid var(--mark);
+}
+.card-picture {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+.card-text {
+  flex: 1;
+}
+.card h2 {
+  margin-bottom: 0.35rem;
+  font-size: var(--size-lead);
+}
+.card-note {
+  margin-top: var(--space-2);
+  font-size: var(--size-caption);
+  color: var(--muted);
+}
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+/* One project: what it is, its drawing, and how far it is. */
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) 2.5rem;
+}
+.project-head > div:first-child {
+  flex: 1 1 20rem;
+  max-width: 46rem;
+}
+.project-head h2 {
+  margin-bottom: 0.35rem;
+  font-size: var(--size-lead);
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+/* Stands in the place of a button that does not work yet. */
+.not-yet {
+  padding: 0.6rem var(--space-5);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: var(--size-compact);
+}
+.project-progress summary {
+  font-size: var(--size-small);
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+.project-progress[open] summary {
+  margin-bottom: var(--space-4);
+}

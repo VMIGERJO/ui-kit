@@ -46,13 +46,73 @@
   color: var(--banner);
 }
 
+/* A title that opens what is below it. */
+.folded summary {
+  padding: var(--space-3) var(--space-6);
+  background: var(--panel);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+}
+.folded[open] summary {
+  margin-bottom: var(--space-4);
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--size-small);
+}
+.tag-list li > * {
+  display: inline-block;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius);
+  background: var(--inset);
+}
+.tag-list a {
+  border-left: 4px solid var(--mark);
+  text-decoration: none;
+}
+.tag-list a strong {
+  margin-right: 0.35rem;
+  color: var(--text);
+}
+.tag-list a:hover {
+  background: var(--line);
+}
+.previous-next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.previous-next a {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem var(--space-5);
+  background: var(--panel);
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 700;
+}
+.previous-next span {
+  font-size: var(--size-caption);
+  font-weight: 400;
+}
+.previous-next [rel="next"] {
+  grid-column: 2;
+  text-align: right;
+}
+
 @media (max-width: 40rem) {
   .panel {
     padding-inline: var(--space-4);
   }
 }
 @media print {
-  .banner .button {
+  .banner .button,
+  .previous-next {
     display: none;
   }
 }

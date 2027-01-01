@@ -5,7 +5,7 @@ import { colour, contrast, tokens } from "./colour.ts";
 const all = readFileSync("dist/style.css", "utf8");
 
 /** Set on an element by the timeline, not in the stylesheet. */
-const setByComponents = new Set(["--years", "--now", "--from", "--to"]);
+const setByComponents = new Set(["--years", "--now", "--from", "--to", "--bar"]);
 
 test("every value used in the stylesheet exists", () => {
   const defined = new Set([...all.matchAll(/^\s*(--[\w-]+):/gm)].map((m) => m[1]));
@@ -15,7 +15,7 @@ test("every value used in the stylesheet exists", () => {
 });
 
 test("colours are only written in tokens.css", () => {
-  expect(all.replace(tokens, "")).not.toMatch(/#[\da-f]{3,8}\b|rgb|hsl|oklch/i);
+  expect(all.replace(tokens, "")).not.toMatch(/#[\da-f]{3,8}\b|\brgb|hsl|oklch/i);
 });
 
 test.each([

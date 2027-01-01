@@ -1,4 +1,5 @@
 import type { ComponentChildren } from "preact";
+import { useState } from "preact/hooks";
 
 /** The heading of a page, with a line or two below it. */
 export function Title({
@@ -44,24 +45,74 @@ export function Banner({
   );
 }
 
-export interface Fact {
-  label: string;
-  value: ComponentChildren;
-  detail: string;
+/** Content that is drawn only once someone opens it. Needs Preact in the browser. */
+export function Folded({
+  title,
+  children,
+}: {
+  title: string;
+  children: ComponentChildren;
+}): ComponentChildren {
+  const [open, setOpen] = useState(false);
+  return (
+    <details className="folded" onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary>{title}</summary>
+      {open && children}
+    </details>
+  );
 }
 
-export function Facts({ facts }: { facts: Fact[] }): ComponentChildren {
+export interface Tag {
+  name: string;
+  /** Makes the tag a link, with a few words on where it leads. */
+  link?: { label: string; href: string } | undefined;
+}
+
+export function Tags({ tags }: { tags: Tag[] }): ComponentChildren {
   return (
-    <dl className="facts">
-      {facts.map(({ label, value, detail }) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>
-            <strong>{value}</strong>
-            <span>{detail}</span>
-          </dd>
-        </div>
+    <ul className="tag-list">
+      {tags.map(({ name, link }) => (
+        <li key={name}>
+          {link ? (
+            <a href={link.href}>
+              <strong>{name}</strong> {link.label}
+            </a>
+          ) : (
+            <strong>{name}</strong>
+          )}
+        </li>
       ))}
-    </dl>
+    </ul>
+  );
+}
+
+export interface Neighbour {
+  title: string;
+  href: string;
+}
+
+/** Links to the pages before and after this one. */
+export function PreviousNext({
+  previous,
+  next,
+}: {
+  previous?: Neighbour | undefined;
+  next?: Neighbour | undefined;
+}): ComponentChildren {
+  return (
+    <nav className="previous-next" aria-label="Previous and next">
+      {previous && (
+        <a href={previous.href} rel="prev">
+          <span className="muted">Previous</span>
+          {previous.title}
+        </a>
+      )}
+      {next && (
+        <a href={next.href} rel="next">
+          <span className="muted">Next</span>
+          {next.title}
+        </a>
+      )}
+    </nav>
   );
 }

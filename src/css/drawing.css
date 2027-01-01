@@ -1,0 +1,182 @@
+/* System drawings: SVG with these classes, so the colours follow light and dark. */
+.drawing {
+  margin: 0;
+}
+.drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.drawing text {
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--text);
+}
+.drawing .small {
+  font-size: 13.5px;
+  font-weight: 400;
+  fill: var(--muted);
+}
+.drawing .reading {
+  font-size: 18px;
+  fill: var(--panel);
+}
+.drawing :is(.shape, .soft, .cold, .line) {
+  stroke: var(--text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.drawing .shape {
+  fill: var(--panel);
+}
+.drawing .soft {
+  fill: var(--inset);
+}
+.drawing .cold {
+  fill: color-mix(in srgb, var(--data) 25%, var(--panel));
+}
+.drawing .line {
+  fill: none;
+}
+.drawing .thin {
+  stroke-width: 1.5;
+}
+.drawing :is(.wire, .forecast) {
+  stroke: var(--second);
+}
+.drawing .probe {
+  fill: var(--second);
+}
+.drawing :is(.wave, .graph) {
+  stroke: var(--data);
+}
+.drawing .solid {
+  fill: var(--text);
+}
+.drawing .screen {
+  fill: var(--data);
+}
+.drawing .band {
+  fill: color-mix(in srgb, var(--data) 18%, transparent);
+}
+.drawing .lead {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+/* The glow around an alarm bell. A demo shows it during an alarm. */
+.drawing .halo {
+  display: none;
+}
+/* The phone drawing is 390 wide, about the width of a phone, so its text and lines are smaller. */
+.drawing .phone text {
+  font-size: 13px;
+}
+.drawing .phone .small {
+  font-size: 12px;
+}
+.drawing .phone :is(.shape, .soft, .cold, .line) {
+  stroke-width: 2;
+}
+.drawing .phone .thin {
+  stroke-width: 1.2;
+}
+.drawing .phone .hit {
+  stroke-width: 1.5;
+}
+/* Not built yet: dashed and grey, so it differs without its colour too. */
+.drawing .is-planned :is(.shape, .line) {
+  stroke: var(--muted);
+  stroke-width: 1.75;
+  stroke-dasharray: 5 5;
+  fill: none;
+}
+.drawing .is-planned :is(.solid, .probe) {
+  fill: var(--muted);
+}
+.drawing .is-planned .band {
+  fill: var(--inset);
+}
+.drawing .is-planned text {
+  fill: var(--muted);
+}
+.drawing .is-building :is(.shape, .line) {
+  stroke-dasharray: 14 5;
+}
+.drawing .is-proven :is(.shape, .line) {
+  stroke-width: 4;
+}
+
+/* A clear shape on top of each part, for drawings where a click opens a part. */
+.drawing .hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  cursor: pointer;
+  outline: none;
+}
+.drawing .hit:hover {
+  fill: color-mix(in srgb, var(--data) 10%, transparent);
+}
+.drawing .hit[aria-pressed="true"] {
+  fill: color-mix(in srgb, var(--data) 14%, transparent);
+  stroke: var(--data);
+}
+.drawing .hit:focus-visible {
+  stroke: var(--second);
+  stroke-width: 3;
+}
+.drawing:has(.hit) text {
+  pointer-events: none;
+}
+
+/* What the lines mean. */
+.drawing figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  margin-top: var(--space-3);
+  font-size: var(--size-caption);
+  color: var(--muted);
+}
+.drawing figcaption span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.drawing figcaption i {
+  width: 1.75rem;
+  border-top: 2.5px solid var(--text);
+}
+.drawing figcaption .proven {
+  border-top-width: 5px;
+}
+.drawing figcaption .building {
+  border-top-style: dotted;
+}
+.drawing figcaption .planned {
+  border-top: 2px dashed var(--muted);
+}
+
+/* The Drawing component has both sizes. A page can also switch at a width of its own. */
+figure.drawing .phone {
+  display: none;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+@media (max-width: 64rem) {
+  figure.drawing .wide {
+    display: none;
+  }
+  figure.drawing .phone {
+    display: block;
+  }
+}
+/* The drawing gets the full width of the panel on a phone. */
+@media (max-width: 30rem) {
+  figure.drawing .phone {
+    margin-inline: calc(-1 * var(--space-3));
+  }
+}

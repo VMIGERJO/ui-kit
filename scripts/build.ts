@@ -2,7 +2,17 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 /** Later files win over earlier ones. */
-const styles = ["tokens", "base", "forms", "frame", "blocks", "timeline", "parts"];
+const styles = [
+  "tokens",
+  "base",
+  "forms",
+  "frame",
+  "blocks",
+  "drawing",
+  "timeline",
+  "parts",
+  "projects",
+];
 
 rmSync("dist", { recursive: true, force: true });
 execFileSync("node_modules/.bin/tsc", ["-p", "tsconfig.build.json"], { stdio: "inherit" });

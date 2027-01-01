@@ -1,10 +1,15 @@
 import type { ComponentChildren } from "preact";
 import {
   Banner,
-  Facts,
+  Card,
+  Drawing,
+  Folded,
   Meter,
+  PreviousNext,
+  ProjectPanel,
   type Stage,
   Stages,
+  Tags,
   Timeline,
   type TimelineSection,
   Title,
@@ -12,7 +17,7 @@ import {
 } from "../src/index.ts";
 
 const colours =
-  "ground panel inset text muted line data second accent on-accent banner on-banner danger".split(
+  "ground panel inset text muted line data second accent on-accent banner on-banner danger mark".split(
     " ",
   );
 const sizes = "tiny caption small compact label strong heading lead title".split(" ");
@@ -38,25 +43,43 @@ const stages: Stage[] = [
 const history: TimelineSection[] = [
   {
     title: "Work",
-    kind: "work",
     entries: [
-      { title: "Baker", place: "Corner Bakery", dates: "March 2023 to now", from: [2023, 3] },
+      { title: "Baker", details: ["Corner Bakery", "March 2023 to now"], from: [2023, 3] },
     ],
   },
   {
     title: "Education",
-    kind: "study",
+    open: true,
     entries: [
       {
         title: "Bread and pastry",
-        place: "Example School",
-        dates: "September 2020 to June 2022",
+        details: ["Example School", "September 2020 to June 2022"],
         from: [2020, 9],
         to: [2022, 6],
+        colour: "var(--second)",
+        note: "In the evening",
       },
     ],
   },
 ];
+
+/** A probe in the soil, a wire, and a valve that is not built yet. */
+const plantDrawing = (width: number): string => {
+  const right = width - 130;
+  return `<svg viewBox="0 0 ${width} 130" role="img" aria-label="A soil probe with a wire to a valve. Not built yet: the valve.">
+    <g class="is-simulated">
+      <rect class="soft" x="20" y="50" width="110" height="50" />
+      <path class="line wire" d="M75 75V25H${width / 2}" />
+      <circle class="probe" cx="75" cy="75" r="6" />
+      <text x="20" y="122">Soil probe</text>
+    </g>
+    <g class="is-planned">
+      <rect class="shape" x="${right}" y="50" width="110" height="50" />
+      <path class="line" d="M${width / 2} 25H${right + 55}V50" />
+      <text x="${right}" y="122">Valve</text>
+    </g>
+  </svg>`;
+};
 
 export interface Sample {
   name: string;
@@ -186,11 +209,11 @@ const components: Sample[] = [
     ),
   },
   {
-    name: "Card",
+    name: "Panel",
     use: 'class="panel"',
     show: () => (
       <section className="panel">
-        <h2>A card</h2>
+        <h2>A panel</h2>
         <p>
           Text with <a href="#main">a link</a> and <code>some code</code>.
         </p>
@@ -215,14 +238,87 @@ const components: Sample[] = [
     ),
   },
   {
-    name: "Facts",
-    use: "<Facts>",
+    name: "Fold-out block",
+    use: "<Folded>",
     show: () => (
-      <Facts
-        facts={[
-          { label: "Plants", value: "12", detail: "Three are new" },
-          { label: "Water", value: "4.5 litres", detail: "Used this week" },
-        ]}
+      <Folded title="How often to water">
+        <section className="panel">
+          <p>Basil daily, mint every other day.</p>
+        </section>
+      </Folded>
+    ),
+  },
+  {
+    name: "Tags",
+    use: "<Tags>",
+    show: () => (
+      <div className="panel">
+        <Tags
+          tags={[
+            { name: "Basil" },
+            { name: "Mint", link: { label: "Kitchen window", href: "#main" } },
+          ]}
+        />
+      </div>
+    ),
+  },
+  {
+    name: "Previous and next page",
+    use: "<PreviousNext>",
+    show: () => (
+      <PreviousNext
+        previous={{ title: "Sowing", href: "#main" }}
+        next={{ title: "Harvesting", href: "#main" }}
+      />
+    ),
+  },
+  {
+    name: "Cards with a picture and buttons",
+    use: '<Card>, in class="cards"',
+    show: () => (
+      <div className="cards">
+        {["Herb box", "Window garden"].map((title) => (
+          <Card
+            key={title}
+            title={title}
+            text="Waters itself when the soil is dry."
+            note="1 of 2 parts work in simulation."
+            picture={
+              <div className="drawing">
+                <div
+                  className="phone"
+                  dangerouslySetInnerHTML={{ __html: plantDrawing(390) }}
+                />
+              </div>
+            }
+          >
+            <a className="button" href="#main">
+              Try it
+            </a>
+            <a href="#main">About it</a>
+          </Card>
+        ))}
+      </div>
+    ),
+  },
+  {
+    name: "Project with a system drawing",
+    use: "<ProjectPanel> and <Drawing>",
+    show: (mode) => (
+      <ProjectPanel
+        id={`herb-box-${mode}`}
+        title="Herb box"
+        text="Waters itself when the soil is dry."
+        links={<p className="not-yet">Demo: not online yet</p>}
+        drawing={
+          <Drawing
+            wide={plantDrawing(900)}
+            phone={plantDrawing(390)}
+            statuses={["simulated", "planned"]}
+          />
+        }
+        progress="Progress: 1 of 2 parts work in simulation"
+        stages={stages}
       />
     ),
   },
@@ -272,6 +368,7 @@ const components: Sample[] = [
         firstYear={2019}
         today={new Date(2026, 5)}
         sections={history}
+        legend={[{ label: "Work" }, { label: "Study", colour: "var(--second)", open: true }]}
       />
     ),
   },
